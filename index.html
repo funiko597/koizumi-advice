@@ -3,32 +3,36 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>一文字漫画メーカー</title>
+    <title>小泉進次郎構文風 今日のアドバイス</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
     <main class="app">
-      <section class="stage" aria-label="一文字漫画メーカー">
-        <header class="header">
-          <p class="eyebrow">One Letter Comic</p>
-          <h1>一文字漫画</h1>
+      <section class="card" aria-label="小泉進次郎構文風 今日のアドバイス">
+        <header class="hero">
+          <p class="eyebrow">非公式・構文風</p>
+          <h1>今日の進次郎アドバイス</h1>
+          <p class="lead">
+            ボタンを押すと、同じことをもう一度言っているようで少し元気が出る一言が出ます。
+          </p>
         </header>
 
-        <div class="comic" aria-live="polite">
-          <div class="panel panel-left">
-            <div class="face" id="face">汗</div>
-            <p class="tiny-caption" id="caption">ボタンを押す前から焦っている。</p>
+        <section class="message-panel" aria-live="polite">
+          <div class="portrait" aria-hidden="true">
+            <span>進</span>
           </div>
+          <p class="message" id="message">
+            今日を始めるということは、今日が始まったということです。
+          </p>
+        </section>
 
-          <div class="panel panel-right">
-            <div class="sound" id="sound">ドン</div>
-            <p class="speech" id="speech">今日の一文字は何でしょう。</p>
-          </div>
-        </div>
-
-        <button class="comic-button" id="comicButton" type="button">
-          一文字漫画を出す
+        <button class="advice-button" id="adviceButton" type="button">
+          アドバイスをもらう
         </button>
+
+        <p class="note">
+          実在の発言ではなく、小泉進次郎さんの語録を思わせる非公式の構文風メッセージです。
+        </p>
       </section>
     </main>
 
