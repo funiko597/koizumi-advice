@@ -1,0 +1,249 @@
+:root {
+  color-scheme: light;
+  --ink: #171717;
+  --paper: #fff9e8;
+  --panel: #ffffff;
+  --accent: #e9412f;
+  --accent-dark: #b92c21;
+  --blue: #1b6fd6;
+  --green: #16845f;
+  --shadow: 0 18px 34px rgba(23, 23, 23, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Hiragino Sans",
+    "Yu Gothic",
+    sans-serif;
+  background:
+    linear-gradient(90deg, rgba(23, 23, 23, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(23, 23, 23, 0.05) 1px, transparent 1px),
+    #f7d66b;
+  background-size: 18px 18px;
+  color: var(--ink);
+}
+
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+.stage {
+  width: min(100%, 430px);
+  min-height: min(760px, calc(100vh - 36px));
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 14px;
+  padding: 18px;
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 4px solid var(--ink);
+  padding-bottom: 12px;
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--accent-dark);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(32px, 11vw, 52px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.comic {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+}
+
+.panel {
+  position: relative;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  border: 4px solid var(--ink);
+  background: var(--panel);
+}
+
+.panel-left {
+  background:
+    radial-gradient(circle at 20% 22%, rgba(233, 65, 47, 0.16), transparent 24%),
+    #ffffff;
+}
+
+.panel-right {
+  background:
+    repeating-linear-gradient(
+      -18deg,
+      rgba(27, 111, 214, 0.12) 0,
+      rgba(27, 111, 214, 0.12) 9px,
+      transparent 9px,
+      transparent 18px
+    ),
+    #ffffff;
+}
+
+.face {
+  width: min(62vw, 240px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 5px solid var(--ink);
+  border-radius: 50%;
+  background: #ffe08a;
+  font-size: clamp(58px, 22vw, 116px);
+  font-weight: 1000;
+  line-height: 1;
+  transform: rotate(-5deg);
+}
+
+.tiny-caption {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  margin: 0;
+  padding: 8px 10px;
+  border: 3px solid var(--ink);
+  background: var(--paper);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.sound {
+  color: var(--accent);
+  font-size: clamp(54px, 19vw, 104px);
+  font-weight: 1000;
+  line-height: 1;
+  -webkit-text-stroke: 2px var(--ink);
+  text-shadow: 4px 5px 0 rgba(23, 23, 23, 0.16);
+  transform: rotate(7deg);
+}
+
+.speech {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  margin: 0;
+  min-height: 62px;
+  display: grid;
+  place-items: center;
+  padding: 10px 12px;
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.comic-button {
+  width: 100%;
+  min-height: 58px;
+  border: 4px solid var(--ink);
+  border-radius: 8px;
+  background: var(--green);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 1000;
+  cursor: pointer;
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.comic-button:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 var(--ink);
+}
+
+.comic-button:focus-visible {
+  outline: 4px solid var(--blue);
+  outline-offset: 3px;
+}
+
+.comic.pop .face {
+  animation: wobble 260ms ease;
+}
+
+.comic.pop .sound {
+  animation: slam 260ms ease;
+}
+
+@keyframes wobble {
+  0% {
+    transform: rotate(-5deg) scale(0.94);
+  }
+
+  55% {
+    transform: rotate(5deg) scale(1.05);
+  }
+
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+}
+
+@keyframes slam {
+  0% {
+    transform: rotate(7deg) scale(0.82);
+  }
+
+  65% {
+    transform: rotate(-4deg) scale(1.12);
+  }
+
+  100% {
+    transform: rotate(7deg) scale(1);
+  }
+}
+
+@media (max-width: 360px) {
+  .app {
+    padding: 10px;
+  }
+
+  .stage {
+    min-height: calc(100vh - 20px);
+    padding: 12px;
+  }
+
+  .header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .speech {
+    font-size: 15px;
+  }
+}

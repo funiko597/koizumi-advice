@@ -3,226 +3,35 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>小泉進次郎語録風 今日のアドバイス</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f6f2ea;
-        --ink: #18202a;
-        --muted: #667085;
-        --card: #fffdfa;
-        --accent: #1d7a68;
-        --accent-dark: #135d50;
-        --gold: #d9a441;
-        --shadow: 0 22px 50px rgba(24, 32, 42, 0.14);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        font-family:
-          system-ui,
-          -apple-system,
-          BlinkMacSystemFont,
-          "Hiragino Sans",
-          "Yu Gothic",
-          sans-serif;
-        background:
-          radial-gradient(circle at 20% 20%, rgba(217, 164, 65, 0.18), transparent 28%),
-          linear-gradient(145deg, #f8f4ec 0%, #edf5f2 100%);
-        color: var(--ink);
-      }
-
-      main {
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 24px 16px;
-      }
-
-      .app {
-        width: min(100%, 440px);
-        background: var(--card);
-        border: 1px solid rgba(24, 32, 42, 0.08);
-        border-radius: 22px;
-        box-shadow: var(--shadow);
-        overflow: hidden;
-      }
-
-      .top {
-        padding: 28px 24px 22px;
-        background:
-          linear-gradient(135deg, rgba(29, 122, 104, 0.12), rgba(217, 164, 65, 0.14)),
-          var(--card);
-      }
-
-      .badge {
-        display: inline-flex;
-        align-items: center;
-        min-height: 30px;
-        padding: 6px 10px;
-        border-radius: 999px;
-        background: rgba(29, 122, 104, 0.12);
-        color: var(--accent-dark);
-        font-size: 12px;
-        font-weight: 700;
-      }
-
-      h1 {
-        margin: 18px 0 10px;
-        font-size: clamp(28px, 9vw, 42px);
-        line-height: 1.12;
-        letter-spacing: 0;
-      }
-
-      .lead {
-        margin: 0;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.7;
-      }
-
-      .quote-area {
-        padding: 24px;
-      }
-
-      .portrait {
-        width: 82px;
-        height: 82px;
-        margin: 0 auto 18px;
-        position: relative;
-        border-radius: 50%;
-        background:
-          linear-gradient(#27364a 0 40%, transparent 40%),
-          radial-gradient(circle at 50% 36%, #f0c7a3 0 31%, transparent 32%),
-          linear-gradient(145deg, #1d7a68, #d9a441);
-        box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.78);
-      }
-
-      .portrait::after {
-        content: "";
-        position: absolute;
-        left: 25px;
-        right: 25px;
-        bottom: 16px;
-        height: 22px;
-        border-radius: 10px 10px 5px 5px;
-        background: #27364a;
-      }
-
-      .quote-box {
-        min-height: 188px;
-        display: grid;
-        align-items: center;
-        padding: 22px;
-        border: 1px solid rgba(24, 32, 42, 0.08);
-        border-radius: 18px;
-        background: #ffffff;
-      }
-
-      .quote {
-        margin: 0;
-        font-size: 22px;
-        line-height: 1.65;
-        font-weight: 800;
-        text-align: center;
-      }
-
-      .button {
-        width: 100%;
-        min-height: 56px;
-        margin-top: 18px;
-        border: 0;
-        border-radius: 16px;
-        background: var(--accent);
-        color: #ffffff;
-        font-size: 17px;
-        font-weight: 800;
-        cursor: pointer;
-        box-shadow: 0 12px 22px rgba(29, 122, 104, 0.24);
-      }
-
-      .button:active {
-        transform: translateY(1px);
-        background: var(--accent-dark);
-      }
-
-      .note {
-        margin: 14px 0 0;
-        color: var(--muted);
-        font-size: 12px;
-        line-height: 1.6;
-        text-align: center;
-      }
-
-      @media (max-width: 360px) {
-        .top,
-        .quote-area {
-          padding: 20px;
-        }
-
-        .quote {
-          font-size: 20px;
-        }
-      }
-    </style>
+    <title>一文字漫画メーカー</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <main>
-      <section class="app" aria-label="今日のアドバイス">
-        <div class="top">
-          <span class="badge">非公式・語録風アドバイス</span>
-          <h1>今日の一言をもらう</h1>
-          <p class="lead">
-            ボタンを押すたびに、小泉進次郎さんの語録を思わせる応援メッセージがランダムで出ます。
-          </p>
+    <main class="app">
+      <section class="stage" aria-label="一文字漫画メーカー">
+        <header class="header">
+          <p class="eyebrow">One Letter Comic</p>
+          <h1>一文字漫画</h1>
+        </header>
+
+        <div class="comic" aria-live="polite">
+          <div class="panel panel-left">
+            <div class="face" id="face">汗</div>
+            <p class="tiny-caption" id="caption">ボタンを押す前から焦っている。</p>
+          </div>
+
+          <div class="panel panel-right">
+            <div class="sound" id="sound">ドン</div>
+            <p class="speech" id="speech">今日の一文字は何でしょう。</p>
+          </div>
         </div>
 
-        <div class="quote-area">
-          <div class="portrait" aria-hidden="true"></div>
-          <div class="quote-box" aria-live="polite">
-            <p class="quote" id="quote">今日を始めるということは、今日が始まったということです。</p>
-          </div>
-          <button class="button" id="adviceButton" type="button">今日のアドバイス</button>
-          <p class="note">実在の発言ではなく、語録の雰囲気を楽しむための非公式メッセージです。</p>
-        </div>
+        <button class="comic-button" id="comicButton" type="button">
+          一文字漫画を出す
+        </button>
       </section>
     </main>
 
-    <script>
-      const messages = [
-        "前に進むということは、後ろに下がっていないということです。",
-        "今日できることは、今日やると今日終わります。",
-        "迷った時こそ、迷っている自分に気づけたチャンスです。",
-        "小さな一歩でも、一歩は一歩なんです。",
-        "朝が来たということは、もう朝なんです。",
-        "やる気が出ない日も、やる気が出ないとわかれば半分前進です。",
-        "失敗を恐れないことが、失敗を恐れない第一歩です。",
-        "続けるコツは、続けることをやめないことです。",
-        "休む時は休む。なぜなら、休む時間は休むためにあるからです。",
-        "明日の自分を助けるのは、今日の自分かもしれません。"
-      ];
-
-      const quote = document.querySelector("#quote");
-      const button = document.querySelector("#adviceButton");
-      let lastIndex = -1;
-
-      button.addEventListener("click", () => {
-        let nextIndex = Math.floor(Math.random() * messages.length);
-
-        if (messages.length > 1) {
-          while (nextIndex === lastIndex) {
-            nextIndex = Math.floor(Math.random() * messages.length);
-          }
-        }
-
-        lastIndex = nextIndex;
-        quote.textContent = messages[nextIndex];
-      });
-    </script>
+    <script src="script.js"></script>
   </body>
 </html>
